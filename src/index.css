@@ -31,7 +31,7 @@ body {
 .panel {
   box-sizing: border-box;
   padding: 16px;
-  max-height: 40vh;
+  max-height: 80vh;
   overflow-y: auto;
   border-radius: 12px;
 }
