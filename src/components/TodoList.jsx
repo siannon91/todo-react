@@ -1,22 +1,14 @@
 import { useContext } from "react";
 import { TodoContext } from "../context/TodoContext";
+import { TodoItem } from "./TodoItem";
 
 export function TodoList() {
-    const { todos, toggleTodo, removeTodo } = useContext(TodoContext);
+    const { todos } = useContext(TodoContext);
 
     return (
         <ul>
             {todos.map((todo) => (
-                <li key={todo.id}>
-                    <input
-                        type="checkbox"
-                        checked={todo.done}
-                        onChange={() => toggleTodo(todo.id)}
-                    />
-                    {todo.text}
-                    <button className="remove" onClick={() => removeTodo(todo.id)}>X</button>
-                    
-                </li>
+                <TodoItem key={todo.id} todo={todo} />
             ))}
         </ul>
     );
