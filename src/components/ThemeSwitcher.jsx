@@ -6,9 +6,8 @@ export function ThemeSwitcher() {
 
     return (
         <div>
-            <p>Gjeldende tema: {theme}</p>
             <div className="switch-row">
-                <span>Bytt tema</span>
+                <span>Modus</span>
                 <button 
                     className="switch"
                     role="switch"
