@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { TodoContext } from "./TodoContext";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 export function TodoProvider({ children }) {
-    const [todos, setTodos] = useState([]);
+    const [todos, setTodos] = useLocalStorage("todos", []);
 
     function addTodo(text) {
         const cleanText = text.trim();
