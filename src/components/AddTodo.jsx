@@ -20,7 +20,7 @@ export function AddTodo() {
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Skriv inn en todo"
             />
-            <button type="submit">Legg til</button>
+            <button type="submit" aria-label="Legg til">+</button>
         </form>
     );
 }

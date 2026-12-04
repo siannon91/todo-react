@@ -188,3 +188,10 @@ body {
   text-decoration: line-through;
   opacity: 0.6;
 }
+
+.add-row button {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 6px 12px;
+}
