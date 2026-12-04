@@ -5,21 +5,22 @@ export function AddTodo() {
     const { addTodo } = useContext(TodoContext);
     const [text, setText] = useState("");
 
-    function handleAdd() {
+    function handleAdd(e) {
+        e.preventDefault();
         if (text.trim() === "") return;
         addTodo(text);
         setText("");
     }
 
     return (
-        <div className="add-row">
+        <form className="add-row" onSubmit={handleAdd}>
             <input
                 type="text"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Skriv inn en todo"
             />
-            <button onClick={handleAdd}>Legg til</button>
-        </div>
+            <button type="submit">Legg til</button>
+        </form>
     );
 }
