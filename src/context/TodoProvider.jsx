@@ -6,6 +6,7 @@ export function TodoProvider({ children }) {
 
     function addTodo(text) {
         const cleanText = text.trim();
+            if (cleanText === "") return;
         const capitalized = cleanText.charAt(0).toUpperCase() + cleanText.slice(1);
         const newTodo = { id: Date.now(), text: capitalized, done: false};
         setTodos([...todos, newTodo]);
