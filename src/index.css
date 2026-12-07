@@ -217,3 +217,7 @@ body {
 .dark .panel .edit {
   background-color: transparent;
 }
+
+.topbar > button {
+  min-width: 120px;
+}

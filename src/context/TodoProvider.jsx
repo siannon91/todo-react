@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { TodoContext } from "./TodoContext";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 
@@ -8,6 +9,7 @@ function formatText(text) {
 
 export function TodoProvider({ children }) {
     const [todos, setTodos] = useLocalStorage("todos", []);
+    const [filter, setFilter] = useState("all");
 
     function addTodo(text) {
         const formatted = formatText(text);
@@ -38,7 +40,7 @@ export function TodoProvider({ children }) {
 
     return (
         <TodoContext.Provider
-            value={{ todos, addTodo, toggleTodo, removeTodo, editTodo}}
+            value={{ todos, addTodo, toggleTodo, removeTodo, editTodo, filter, setFilter }}
         >
             {children}
         </TodoContext.Provider>
