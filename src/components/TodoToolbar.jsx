@@ -2,7 +2,8 @@ import { useContext } from "react";
 import { TodoContext } from "../context/TodoContext";
 
 export function TodoToolbar() {
-    const { filter, setFilter } = useContext(TodoContext);
+    const { filter, setFilter, todos, clearCompleted } = useContext(TodoContext);
+    const hasCompleted = todos.some((todo) => todo.done);
 
     return (
         <div className="toolbar">
@@ -15,6 +16,11 @@ export function TodoToolbar() {
                 <option value="active">Aktive</option>
                 <option value="done">Fullførte</option>
             </select>
+            {hasCompleted && (
+                <button onClick={clearCompleted}>
+                    Fjern fullførte
+                </button>
+            )}
         </div>
     );
 }
