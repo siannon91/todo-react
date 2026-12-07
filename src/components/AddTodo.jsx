@@ -17,14 +17,31 @@ export function AddTodo() {
     }
 
     return (
-        <form className="add-row" onSubmit={handleAdd}>
-            <input
-                type="text"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                placeholder="Skriv inn en todo"
-            />
-            <button type="submit" aria-label="Legg til">+</button>
+        <form className="add-form" onSubmit={handleAdd}>
+            <div className="add-row">
+                <input
+                    type="text"
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
+                    placeholder="Skriv inn en todo"
+                />
+                <button type="submit" aria-label="Legg til">+</button>
+            </div>
+            <div className="due-row">
+                <input
+                    type="date"
+                    aria-label="Frist dato"
+                    value={dueDate}
+                    onChange={(e) => setDueDate(e.target.value)}
+                />
+                <input
+                    type="time"
+                    aria-label="Frist klokkeslett"
+                    value={dueTime}
+                    onChange={(e) => setDueTime(e.target.value)}
+                    disabled={!dueDate}
+                />
+            </div>
         </form>
     );
 }
