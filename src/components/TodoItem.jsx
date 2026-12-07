@@ -52,10 +52,10 @@ useContext(TodoContext);
             <div className="todo-main">
                 <span className={todo.done ? "done" : ""}>{todo.text}</span>
                 {todo.dueDate && (
-                    <small className="due">⏳{formatDue(todo)}</small>
+                    <small className="due">⏰{formatDue(todo)}</small>
                 )}
             </div>
-            <button className="edit" onClick={startEdit} aria-label="Rediger">🖉</button>
+            <button className="edit" onClick={startEdit} aria-label="Rediger">✏️</button>
             <button className="remove" onClick={() => removeTodo(todo.id)}>✘</button>
         </li>
     );

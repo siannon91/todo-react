@@ -1,5 +1,15 @@
+@font-face {
+  font-family: "Irish";
+  src: url("/public/Faculty.ttf");
+}
+
 body {
   margin: 0;
+  font-family: "Irish";
+}
+
+button {
+  font-family: "Irish";
 }
 
 .light {
@@ -177,6 +187,7 @@ body {
   flex: 1;
   padding: 6px 10px;
   border-radius: 8px;
+  font-family: "Irish";
 }
 
 .light .add-row input,
@@ -238,6 +249,7 @@ body {
 .toolbar select {
   padding: 6px 10px;
   border-radius: 8px;
+  font-family: "Irish";
 }
 
 .light .toolbar option,
