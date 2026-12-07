@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { TodoContext } from "../context/TodoContext";
+import { formatDue } from "../utils/dates";
 
 export function TodoItem({ todo }) {
     const { toggleTodo, removeTodo, editTodo } =
@@ -48,7 +49,12 @@ useContext(TodoContext);
                 checked={todo.done}
                 onChange={() => toggleTodo(todo.id)}
             />
-            <span className={todo.done ? "done" : ""}>{todo.text}</span>
+            <div className="todo-main">
+                <span className={todo.done ? "done" : ""}>{todo.text}</span>
+                {todo.dueDate && (
+                    <small className="due">⏳{formatDue(todo)}</small>
+                )}
+            </div>
             <button className="edit" onClick={startEdit} aria-label="Rediger">🖉</button>
             <button className="remove" onClick={() => removeTodo(todo.id)}>✘</button>
         </li>
