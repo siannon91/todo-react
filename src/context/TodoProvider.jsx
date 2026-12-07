@@ -38,9 +38,13 @@ export function TodoProvider({ children }) {
         );
     }
 
+    function clearCompleted() {
+        setTodos(todos.filter((todo) => !todo.done));
+    }
+
     return (
         <TodoContext.Provider
-            value={{ todos, addTodo, toggleTodo, removeTodo, editTodo, filter, setFilter }}
+            value={{ todos, addTodo, toggleTodo, removeTodo, editTodo, filter, setFilter, clearCompleted }}
         >
             {children}
         </TodoContext.Provider>
