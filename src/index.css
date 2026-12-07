@@ -180,14 +180,16 @@ body {
 }
 
 .light .add-row input,
-.light .edit-input {
+.light .edit-input,
+.light .toolbar select {
   background-color: rgba(255, 255, 255, 0.6);
   color: #2e5a2e;
   border: 2px solid #3f7a3f;
 }
 
 .dark .add-row input,
-.dark .edit-input {
+.dark .edit-input,
+.dark .toolbar select {
   background-color: rgba(0, 0, 0, 0.4);
   color: #f2e6e6;
   border: 2px solid #b3202a;
@@ -220,4 +222,27 @@ body {
 
 .topbar > button {
   min-width: 120px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.toolbar select {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.light .toolbar option {
+  background-color: #fff8e1;
+  color: #2e5a2e;
+}
+
+.dark .toolbar option {
+  background-color: #1a0a10;
+  color: #f2e6e6;
 }
