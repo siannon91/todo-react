@@ -26,6 +26,7 @@ useContext(TodoContext);
             <li>
                 <input
                     type="text"
+                    className="edit-input"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => {
@@ -34,8 +35,8 @@ useContext(TodoContext);
                     }}
                     autoFocus
                 />
-                <button onClick={saveEdit}>Lagre</button>
-                <button onClick={cancelEdit}>Avbryt</button>
+                <button onClick={saveEdit}>✔</button>
+                <button onClick={cancelEdit}>✘</button>
             </li>
         );
     }
@@ -48,8 +49,8 @@ useContext(TodoContext);
                 onChange={() => toggleTodo(todo.id)}
             />
             <span className={todo.done ? "done" : ""}>{todo.text}</span>
-            <button className="edit" onClick={startEdit} aria-label="Rediger">✏️</button>
-            <button className="remove" onClick={() => removeTodo(todo.id)}>X</button>
+            <button className="edit" onClick={startEdit} aria-label="Rediger">🖉</button>
+            <button className="remove" onClick={() => removeTodo(todo.id)}>✘</button>
         </li>
     );
 }
