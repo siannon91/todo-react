@@ -240,14 +240,18 @@ body {
   border-radius: 8px;
 }
 
-.light .toolbar option {
+.light .toolbar option,
+.light .toolbar select {
   background-color: #fff8e1;
   color: #2e5a2e;
+  border: 2px solid #2e5a2e;
 }
 
-.dark .toolbar option {
+.dark .toolbar option,
+.dark .toolbar select {
   background-color: #1a0a10;
   color: #f2e6e6;
+  border: 2px solid #b3202a;
 }
 
 .due-row {
