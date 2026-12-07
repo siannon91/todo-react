@@ -47,8 +47,8 @@ useContext(TodoContext);
                 checked={todo.done}
                 onChange={() => toggleTodo(todo.id)}
             />
-            <span className={todo.done ? "done" : ""}>
-            {todo.text}</span>
+            <span className={todo.done ? "done" : ""}>{todo.text}</span>
+            <button className="edit" onClick={startEdit} aria-label="Rediger">✏️</button>
             <button className="remove" onClick={() => removeTodo(todo.id)}>X</button>
         </li>
     );
