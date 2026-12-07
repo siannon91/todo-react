@@ -11,10 +11,16 @@ export function TodoProvider({ children }) {
     const [todos, setTodos] = useLocalStorage("todos", []);
     const [filter, setFilter] = useState("all");
 
-    function addTodo(text) {
+    function addTodo(text, dueDate = "", dueTime = "") {
         const formatted = formatText(text);
             if (formatted === "") return;
-        const newTodo = { id: Date.now(), text: formatted, done: false};
+        const newTodo = {
+            id: Date.now(),
+            text: formatted,
+            done: false,
+            dueDate: dueDate,
+            dueTime: dueDate ? dueTime : "",
+        };
         setTodos([...todos, newTodo]);
     }
 
