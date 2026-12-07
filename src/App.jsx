@@ -3,6 +3,7 @@ import { ThemeContext } from "./context/ThemeContext";
 import { ThemeSwitcher } from "./components/ThemeSwitcher";
 import { AddTodo } from "./components/AddTodo";
 import { TodoList } from "./components/TodoList";
+import { TodoToolbar } from "./components/TodoToolbar";
 
 function App() {
   const { theme } = useContext(ThemeContext);
@@ -20,6 +21,7 @@ function App() {
         {showPanel && (
           <div className="panel">
             <AddTodo />
+            <TodoToolbar />
             <TodoList />
           </div>
         )}
