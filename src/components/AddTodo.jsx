@@ -4,12 +4,16 @@ import { TodoContext } from "../context/TodoContext";
 export function AddTodo() {
     const { addTodo } = useContext(TodoContext);
     const [text, setText] = useState("");
+    const [dueDate, setDueDate] = useState("");
+    const [dueTime, setDueTime] = useState("");
 
     function handleAdd(e) {
         e.preventDefault();
         if (text.trim() === "") return;
-        addTodo(text);
+        addTodo(text, dueDate, dueTime);
         setText("");
+        setDueDate("");
+        setDueTime("");
     }
 
     return (
