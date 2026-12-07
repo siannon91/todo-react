@@ -27,9 +27,18 @@ export function TodoProvider({ children }) {
         setTodos(todos.filter((todo) => todo.id !== id));
     }
 
+    function editTodo(id, newText) {
+        const formatted = formatText(newText);
+        if (formatted === "") return;
+        setTodos(
+            todos.map((todo) =>
+                todo.id === id ? {...todo, text: formatted} : todo )
+        );
+    }
+
     return (
         <TodoContext.Provider
-            value={{ todos, addTodo, toggleTodo, removeTodo}}
+            value={{ todos, addTodo, toggleTodo, removeTodo, editTodo}}
         >
             {children}
         </TodoContext.Provider>
