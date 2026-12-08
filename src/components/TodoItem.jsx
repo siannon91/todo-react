@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { TodoContext } from "../context/TodoContext";
-import { formatDue, getDueTimestamp } from "../utils/dates";
+import { formatDue, isTodoOverdue } from "../utils/dates";
 import { useNow } from "../hooks/useNow";
 
 export function TodoItem({ todo }) {
@@ -11,8 +11,7 @@ useContext(TodoContext);
     const [draftDate, setDraftDate] = useState(todo.dueDate || "");
     const [draftTime, setDraftTime] = useState(todo.dueTime || "");
     const now = useNow();
-    const dueAt = getDueTimestamp(todo);
-    const isOverdue = !todo.done && dueAt !== null && dueAt < now;
+    const isOverdue = isTodoOverdue(todo, now);
 
     function startEdit() {
         setDraft(todo.text);

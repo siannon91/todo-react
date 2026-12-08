@@ -4,6 +4,11 @@ export function getDueTimestamp(todo) {
     return new Date(`${todo.dueDate}T${time}`).getTime();
 }
 
+export function isTodoOverdue(todo, now) {
+    const dueAt = getDueTimestamp(todo);
+    return !todo.done && dueAt !== null && dueAt < now;
+}
+
 export function formatDue(todo) {
     const date = new Date(`${todo.dueDate}T00:00`);
     const day = date.toLocaleDateString("nb-NO", {
