@@ -4,14 +4,21 @@ import { formatDue, isTodoOverdue } from "../utils/dates";
 import { useNow } from "../hooks/useNow";
 
 export function TodoItem({ todo }) {
-    const { toggleTodo, removeTodo, editTodo } =
-useContext(TodoContext);
+    const {
+        todos, filter,
+        toggleTodo, removeTodo, editTodo,
+        selectedId, setSelectedId, moveTodo } =
+            useContext(TodoContext);
     const [isEditing, setIsEditing] = useState(false);
     const [draft, setDraft] = useState(todo.text);
     const [draftDate, setDraftDate] = useState(todo.dueDate || "");
     const [draftTime, setDraftTime] = useState(todo.dueTime || "");
     const now = useNow();
     const isOverdue = isTodoOverdue(todo, now);
+    const isSelected = selectedId === todo.id;
+    const undatedTodos = todos.filter((t) => !t.dueDate);
+    const position = undatedTodos.findIndex((t) => t.id === todo.id);
+    const showArrows = isSelected && !todo.dueDate && filter === "all";
 
     function startEdit() {
         setDraft(todo.text);
@@ -69,13 +76,13 @@ useContext(TodoContext);
     }
 
     return (
-        <li className={todo.dueDate ? "has-due" : ""}>
+        <li className={`${todo.dueDate ? "has-due" : ""} ${isSelected ? "selected" : ""}`}>
             <input
                 type="checkbox"
                 checked={todo.done}
                 onChange={() => toggleTodo(todo.id)}
             />
-            <div className="todo-main">
+            <div className="todo-main" onClick={() => setSelectedId(isSelected ? null : todo.id)}>
                 <span className={todo.done ? "done" : ""}>{todo.text}</span>
                 {todo.dueDate && (
                     <small className={isOverdue ? "due overdue" : "due"}>⏰{formatDue(todo)}</small>
