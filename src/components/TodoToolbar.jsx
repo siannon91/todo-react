@@ -15,6 +15,7 @@ export function TodoToolbar() {
                 <option value="all">Alle</option>
                 <option value="active">Aktive</option>
                 <option value="done">Fullførte</option>
+                <option value="overdue">Forfalt</option>
             </select>
             {hasCompleted && (
                 <button onClick={clearCompleted}>

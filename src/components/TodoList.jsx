@@ -1,14 +1,17 @@
 import { useContext } from "react";
 import { TodoContext } from "../context/TodoContext";
 import { TodoItem } from "./TodoItem";
-import { getDueTimestamp } from "../utils/dates";
+import { getDueTimestamp, isTodoOverdue } from "../utils/dates";
+import { useNow } from "../hooks/useNow";
 
 export function TodoList() {
     const { todos, filter } = useContext(TodoContext);
+    const now = useNow();
 
     const visibleTodos = todos.filter((todo) => {
         if (filter === "active") return !todo.done;
         if (filter === "done") return todo.done;
+        if (filter === "overdue") return isTodoOverdue(todo, now);
         return true;
     });
 
