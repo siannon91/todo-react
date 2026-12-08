@@ -8,17 +8,21 @@ export function TodoItem({ todo }) {
 useContext(TodoContext);
     const [isEditing, setIsEditing] = useState(false);
     const [draft, setDraft] = useState(todo.text);
+    const [draftDate, setDraftDate] = useState(todo.dueDate || "");
+    const [draftTime, setDraftTime] = useState(todo.dueTime || "");
     const now = useNow();
     const dueAt = getDueTimestamp(todo);
     const isOverdue = !todo.done && dueAt !== null && dueAt < now;
 
     function startEdit() {
         setDraft(todo.text);
+        setDraftDate(todo.dueDate || "");
+        setDraftTime(todo.dueTime || "");
         setIsEditing(true);
     }
 
     function saveEdit() {
-        editTodo(todo.it, draft);
+        editTodo(todo.id, draft, draftDate, draftTime);
         setIsEditing(false);
     }
 
