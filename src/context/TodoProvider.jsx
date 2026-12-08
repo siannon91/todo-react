@@ -61,7 +61,7 @@ export function TodoProvider({ children }) {
         }
         if (!todos[target]) return;
         const newTodos = [...todos];
-        [newTodos[index], newTodos[index]];
+        [newTodos[index], newTodos[target]] = [newTodos[target], newTodos[index]];
         setTodos(newTodos);
     }
 

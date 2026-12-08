@@ -77,6 +77,25 @@ export function TodoItem({ todo }) {
 
     return (
         <li className={`${todo.dueDate ? "has-due" : ""} ${isSelected ? "selected" : ""}`}>
+            {showArrows && (
+                <div className="arrows">
+                    <button
+                        onClick={() => moveTodo(todo.id, -1)}
+                        disabled={position === 0}
+                        aria-label="Flytt opp"
+                    >
+                        ▲
+                    </button>
+                    <button
+                        onClick={() => moveTodo(todo.id, 1)}
+                        disabled={position === undatedTodos.length - 1}
+                        aria-label="Flytt ned"
+                    >
+                        ▼
+                    </button>
+                </div>
+            )}
+                       
             <input
                 type="checkbox"
                 checked={todo.done}
