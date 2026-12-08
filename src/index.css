@@ -10,6 +10,21 @@ body {
 
 button {
   font-family: "Irish";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.light button:hover {
+  filter: drop-shadow( 0 2px 5px rgba(12, 60, 9, 0.462));
+}
+
+.dark button:hover {
+  filter: drop-shadow( 0 2px 5px rgba(141, 74, 74, 0.604));
+}
+
+button:active {
+  transform: scale(0.97);
 }
 
 .light {
