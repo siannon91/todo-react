@@ -10,6 +10,7 @@ function formatText(text) {
 export function TodoProvider({ children }) {
     const [todos, setTodos] = useLocalStorage("todos", []);
     const [filter, setFilter] = useState("all");
+    const [selectedId, setSelectedId] = useState(null);
 
     function addTodo(text, dueDate = "", dueTime = "") {
         const formatted = formatText(text);
@@ -53,7 +54,9 @@ export function TodoProvider({ children }) {
 
     return (
         <TodoContext.Provider
-            value={{ todos, addTodo, toggleTodo, removeTodo, editTodo, filter, setFilter, clearCompleted }}
+            value={{ todos, addTodo, toggleTodo,
+                removeTodo, editTodo, filter, setFilter,
+                clearCompleted, selectedId, setSelectedId }}
         >
             {children}
         </TodoContext.Provider>
