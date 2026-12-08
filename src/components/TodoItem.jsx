@@ -43,7 +43,7 @@ useContext(TodoContext);
     }
 
     return (
-        <li>
+        <li className={todo.dueDate ? "has-due" : ""}>
             <input
                 type="checkbox"
                 checked={todo.done}
