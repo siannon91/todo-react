@@ -1,12 +1,16 @@
 import { useContext, useState } from "react";
 import { TodoContext } from "../context/TodoContext";
-import { formatDue } from "../utils/dates";
+import { formatDue, getDueTimestamp } from "../utils/dates";
+import { useNow } from "../hooks/useNow";
 
 export function TodoItem({ todo }) {
     const { toggleTodo, removeTodo, editTodo } =
 useContext(TodoContext);
     const [isEditing, setIsEditing] = useState(false);
     const [draft, setDraft] = useState(todo.text);
+    const now = useNow();
+    const dueAt = getDueTimestamp(todo);
+    const isOverdue = !todo.done && dueAt !== null && dueAt < now;
 
     function startEdit() {
         setDraft(todo.text);
@@ -52,7 +56,7 @@ useContext(TodoContext);
             <div className="todo-main">
                 <span className={todo.done ? "done" : ""}>{todo.text}</span>
                 {todo.dueDate && (
-                    <small className="due">⏰{formatDue(todo)}</small>
+                    <small className={isOverdue ? "due overdue" : "due"}>⏰{formatDue(todo)}</small>
                 )}
             </div>
             <button className="edit" onClick={startEdit} aria-label="Rediger">✏️</button>
