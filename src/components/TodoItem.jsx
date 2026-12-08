@@ -33,17 +33,36 @@ useContext(TodoContext);
     if (isEditing) {
         return (
             <li>
-                <input
-                    type="text"
-                    className="edit-input"
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    onKeyDown={(e) => {
-                        if (e.key === "Enter") saveEdit();
-                        if (e.key === "Escape") cancelEdit();
-                    }}
-                    autoFocus
-                />
+                <div className="edit-fields">
+                    <input
+                        type="text"
+                        className="edit-input"
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") saveEdit();
+                            if (e.key === "Escape") cancelEdit();
+                        }}
+                        autoFocus
+                    />
+                    <div className="due-row">
+                        <input
+                            type="date"
+                            aria-label="Frist dato"
+                            value={draftDate}
+                            onChange={(e) =>
+                                setDraftDate(e.target.value)}
+                        />
+                        <input
+                            type="time"
+                            aria-label="Frist klokkeslett"
+                            value={draftTime}
+                            onChange={(e) =>
+                                setDraftTime(e.target.value)}
+                            disabled={!draftDate}
+                        />
+                    </div>
+                </div>
                 <button onClick={saveEdit}>✔</button>
                 <button onClick={cancelEdit}>✘</button>
             </li>
