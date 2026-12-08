@@ -52,11 +52,24 @@ export function TodoProvider({ children }) {
         setTodos(todos.filter((todo) => !todo.done));
     }
 
+    function moveTodo(id, direction) {
+        const index = todos.findIndex((todo) => todo.id === id);
+        if (index === -1) return;
+        let target = index + direction;
+        while (todos[target] && todos[target].dueDate) {
+            target += direction;
+        }
+        if (!todos[target]) return;
+        const newTodos = [...todos];
+        [newTodos[index], newTodos[index]];
+        setTodos(newTodos);
+    }
+
     return (
         <TodoContext.Provider
             value={{ todos, addTodo, toggleTodo,
                 removeTodo, editTodo, filter, setFilter,
-                clearCompleted, selectedId, setSelectedId }}
+                clearCompleted, selectedId, setSelectedId, moveTodo }}
         >
             {children}
         </TodoContext.Provider>
