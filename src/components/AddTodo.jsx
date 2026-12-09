@@ -6,10 +6,14 @@ export function AddTodo() {
     const [text, setText] = useState("");
     const [dueDate, setDueDate] = useState("");
     const [dueTime, setDueTime] = useState("");
+    const [error, setError] = useState(false);
 
     function handleAdd(e) {
         e.preventDefault();
-        if (text.trim() === "") return;
+        if (text.trim() === "") {
+            setError(true);
+            return;
+        }
         addTodo(text, dueDate, dueTime);
         setText("");
         setDueDate("");
@@ -21,9 +25,13 @@ export function AddTodo() {
             <div className="add-row">
                 <input
                     type="text"
+                    className={error ? "input-error" : ""}
                     value={text}
-                    onChange={(e) => setText(e.target.value)}
-                    placeholder="Skriv inn en todo"
+                    onChange={(e) => {
+                        setText(e.target.value)
+                        setError(false);
+                    }}
+                    placeholder={error ? "Skriv noe først" : "Skriv inn en todo"}
                 />
                 <button type="submit" aria-label="Legg til">✚</button>
             </div>
