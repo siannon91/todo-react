@@ -304,14 +304,18 @@ button:active {
 }
 
 .due-row {
-  display: none;
+  display: flex;
   gap: 8px;
-  margin-top: 8px
+  margin-top: 8px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
 }
 
 .add-form:focus-within .due-row,
 .edit-fields:focus-within .due-row {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
 }
 
 .due-row input {
