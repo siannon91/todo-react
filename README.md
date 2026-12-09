@@ -37,12 +37,12 @@ Denne appen startet som oppgaven «React Oppgave 3: useContext()» (teksten over
 - **Legg til:** med Enter eller med «+»-knappen.
 - **Rediger:** blyantknappen åpner redigering på samme rad. Enter lagrer og Esc avbryter.
 - **Filter:** nedtrekksmeny med Alle, Aktive, Fullførte og Forfalt. «Fjern fullførte» vises bare når minst én oppgave er krysset av.
-- **Frister:** dato og valgfritt klokkeslett, som vises under teksten. Feltene for dato og tid vises bare når man klikker i tekstfeltet (`:focus-within`), både ved opprettelse og ved redigering.
+- **Frister:** dato og valgfritt klokkeslett, som vises under teksten. Feltene for dato og tid vises bare når man klikker i tekstfeltet (`:focus-within`), både ved opprettelse og ved redigering. Plassen er reservert og feltene tones inn, slik at boksen ikke hopper (tilbakemelding fra læreren).
 - **Automatisk sortering:** oppgaver med frist ligger øverst, med nærmeste frist først. Oppgaver uten frist ligger under, i den rekkefølgen man har valgt.
 - **Forfalte oppgaver:** vises med klokkeikon og oransje dato. En egen hook, `useNow`, sjekker tiden hvert minutt, så en oppgave blir markert som forfalt mens siden er åpen. Fullførte oppgaver regnes aldri som forfalt.
 - **Rekkefølge:** piler opp og ned vises når man velger en oppgave uten frist (og bare når filteret er «Alle»), fordi oppgaver med frist sorteres etter dato.
 - **Fullførte oppgaver** blir strøket over og nedtonet.
-- **Validering:** etter tilbakemelding fra læreren avviser både `addTodo` og `editTodo` i provideren tom tekst etter `trim()`, og første bokstav blir stor.
+- **Validering:** etter tilbakemelding fra læreren avviser både `addTodo` og `editTodo` i provideren tom tekst etter `trim()`, og første bokstav blir stor. Når man prøver å legge til en tom oppgave, vises en feilmelding direkte i tekstfeltet (oransje kant og teksten «Skriv noe først»). Den forsvinner når man begynner å skrive eller forlater skjemaet.
 
 ### Kodestruktur
 
