@@ -21,7 +21,13 @@ export function AddTodo() {
     }
 
     return (
-        <form className="add-form" onSubmit={handleAdd}>
+        <form
+            className="add-form"
+            onSubmit={handleAdd}
+            onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                    setError(false);
+            }} >
             <div className="add-row">
                 <input
                     type="text"
